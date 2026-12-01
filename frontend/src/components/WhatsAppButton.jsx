@@ -4,7 +4,7 @@ import { FaWhatsapp } from "react-icons/fa";
 // Formato del enlace: https://wa.me/<código país + número>?text=<mensaje>
 // Cambia el número por el real de la empresa.
 const numero = "573000000000";
-const mensaje = "Hola, quiero más información sobre ReactLab";
+const mensaje = "Hola, quiero más información sobre los buzos y chaquetas de CrownWear";
 
 const WhatsAppButton = () => {
   return (

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: crownwear-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /docs
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_CORREO
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: EMPLEADO_CORREO
+        sync: false
+      - key: EMPLEADO_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false

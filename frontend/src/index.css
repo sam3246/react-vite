@@ -1,18 +1,89 @@
 /* Importa Tailwind CSS */
 @import "tailwindcss";
 
-/* Identidad visual: colores y tipografía de ReactLab.
+/* Identidad visual: colores y tipografía de CrownWear.
+   Base tomada del icono (negro, grafito y plata) + un naranja intenso como color extra.
    Con esto podemos usar clases como bg-fondo, text-acento, bg-tarjeta... */
 @theme {
-  --color-fondo: #0b1020;
-  --color-tarjeta: #151c2f;
-  --color-borde: #2a3550;
-  --color-acento: #38bdf8;
+  --color-fondo: #09090b;
+  --color-tarjeta: #141416;
+  --color-borde: #2a2a2f;
+  --color-acento: #ff5a1f;
+  --color-acento-claro: #ff7a45;
+  --color-plata: #d4d4d8;
   --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-titulo: "Bebas Neue", "Inter", Impact, sans-serif;
+
+  /* Grises neutros (en lugar del gris azulado por defecto) para que combinen con el negro y la plata */
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
 }
 
 /* Estilos base de toda la página */
 body {
   background-color: var(--color-fondo);
-  color: #e2e8f0;
+  background-image: radial-gradient(60rem 28rem at 50% -8rem, rgb(255 90 31 / 0.14), transparent 70%);
+  background-repeat: no-repeat;
+  color: #e4e4e7;
+}
+
+/* Los títulos usan la tipografía condensada de la marca */
+h1,
+h2 {
+  font-family: var(--font-titulo);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+h1 {
+  text-transform: uppercase;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.carousel-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.carousel-control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background-color: rgb(0 0 0 / 0.65);
+  cursor: pointer;
+}
+
+.carousel-control:hover,
+.carousel-control:focus-visible {
+  background-color: var(--color-acento);
+}
+
+.carousel-control.previous {
+  left: 1rem;
+}
+
+.carousel-control.next {
+  right: 1rem;
 }

@@ -1,36 +1,42 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/AuthCard";
 import InputField from "../components/InputField";
 import Button from "../components/Button";
+import { rutaInicial, useAuth } from "../context/auth";
 
 const Login = () => {
-  // Si había un correo guardado («Recordarme»), lo recuperamos al crear el estado.
-  // Así no hace falta useEffect: el valor inicial ya viene correcto en el primer render.
   const [correoGuardado] = useState(() => localStorage.getItem("correoRecordado"));
-
-  // Un useState por cada dato del formulario
   const [correo, setCorreo] = useState(correoGuardado || "");
   const [contrasena, setContrasena] = useState("");
   const [recordarme, setRecordarme] = useState(Boolean(correoGuardado));
   const [mensaje, setMensaje] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const navigate = useNavigate();
+  const { iniciarSesion } = useAuth();
 
-  const manejarEnvio = (e) => {
-    e.preventDefault(); // evita que la página se recargue
+  const manejarEnvio = async (e) => {
+    e.preventDefault();
+    setMensaje("");
+    setEnviando(true);
 
-    // «Recordarme»: guardamos o borramos el correo en el navegador
-    if (recordarme) {
-      localStorage.setItem("correoRecordado", correo);
-    } else {
-      localStorage.removeItem("correoRecordado");
+    try {
+      const usuario = await iniciarSesion({ correo, password: contrasena });
+      if (recordarme) {
+        localStorage.setItem("correoRecordado", correo);
+      } else {
+        localStorage.removeItem("correoRecordado");
+      }
+      navigate(rutaInicial(usuario), { replace: true });
+    } catch (error) {
+      setMensaje(error.message);
+    } finally {
+      setEnviando(false);
     }
-
-    // Todavía no hay backend, así que solo mostramos un mensaje de prueba
-    setMensaje(`Bienvenido, ${correo} (inicio de sesión de prueba)`);
   };
 
   return (
-    <AuthCard titulo="Iniciar sesión" subtitulo="Ingresa tus datos para continuar">
+    <AuthCard titulo="Iniciar sesión" subtitulo="Ingresa para ver tus pedidos y tus favoritos">
       <form onSubmit={manejarEnvio} className="space-y-4">
         <InputField
           id="correo"
@@ -39,6 +45,7 @@ const Login = () => {
           value={correo}
           onChange={(e) => setCorreo(e.target.value)}
           placeholder="tucorreo@ejemplo.com"
+          autoComplete="email"
         />
         <InputField
           id="contrasena"
@@ -47,6 +54,8 @@ const Login = () => {
           value={contrasena}
           onChange={(e) => setContrasena(e.target.value)}
           placeholder="••••••••"
+          minLength={6}
+          autoComplete="current-password"
         />
 
         <div className="flex items-center justify-between text-sm">
@@ -55,7 +64,7 @@ const Login = () => {
               type="checkbox"
               checked={recordarme}
               onChange={(e) => setRecordarme(e.target.checked)}
-              className="accent-sky-400"
+              className="accent-orange-500"
             />
             Recordarme
           </label>
@@ -64,9 +73,11 @@ const Login = () => {
           </Link>
         </div>
 
-        <Button type="submit">Iniciar sesión</Button>
+        <Button type="submit" disabled={enviando}>
+          {enviando ? "Ingresando..." : "Iniciar sesión"}
+        </Button>
 
-        {mensaje && <p className="text-center text-sm text-green-400">{mensaje}</p>}
+        {mensaje && <p role="alert" className="text-center text-sm text-red-400">{mensaje}</p>}
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-400">

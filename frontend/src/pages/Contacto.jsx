@@ -28,9 +28,9 @@ const Contacto = () => {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-white">Contáctanos</h1>
+        <h1 className="text-5xl text-white">Contáctanos</h1>
         <p className="mt-2 text-slate-400">
-          Cuéntanos tu idea y hablamos sobre cómo construirla con React.
+          ¿Dudas sobre tallas, pedidos o envíos? Escríbenos y te ayudamos a elegir tu prenda.
         </p>
       </div>
 
@@ -71,14 +71,14 @@ const Contacto = () => {
             label="Asunto"
             value={asunto}
             onChange={(e) => setAsunto(e.target.value)}
-            placeholder="¿Sobre qué quieres hablar?"
+            placeholder="¿En qué te podemos ayudar?"
           />
           <TextAreaField
             id="mensaje"
             label="Mensaje"
             value={mensaje}
             onChange={(e) => setMensaje(e.target.value)}
-            placeholder="Cuéntanos sobre tu proyecto..."
+            placeholder="Cuéntanos qué buzo o chaqueta estás buscando..."
           />
 
           <Button type="submit">Enviar mensaje</Button>
@@ -98,7 +98,7 @@ const Contacto = () => {
             <span>
               <strong className="text-acento">Correo electrónico:</strong>
               <br />
-              hola@reactlab.dev
+              hola@crownwear.co
             </span>
           </p>
           <p className="flex items-start gap-3">
@@ -122,7 +122,7 @@ const Contacto = () => {
             <span>
               <strong className="text-acento">Horario de atención:</strong>
               <br />
-              Lunes a viernes, de 8:00 a. m. a 5:00 p. m.
+              Lunes a sábado, de 9:00 a. m. a 7:00 p. m.
             </span>
           </p>
         </div>
@@ -132,7 +132,7 @@ const Contacto = () => {
       <section className="mt-6 rounded-xl border border-borde bg-tarjeta p-6">
         <h2 className="mb-4 text-xl font-semibold text-white">Ubicación</h2>
         <iframe
-          title="Ubicación de ReactLab en Google Maps"
+          title="Ubicación de CrownWear en Google Maps"
           src="https://www.google.com/maps?q=Medell%C3%ADn,+Colombia&output=embed"
           className="h-72 w-full rounded-lg border-0 sm:h-96"
           loading="lazy"
